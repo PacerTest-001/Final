@@ -1,0 +1,18 @@
+{
+    "user": "",
+    "tagged_task": [],
+    "tabs": {
+        "Example Tab": {
+            "task_1": {
+                "name": "task_1",
+                "description": "This is just an example task.",
+                "complete-date": "No date",
+                "urgent": false,
+                "difficulty": 1,
+                "date_added": "-N/A-"         
+            }
+        }
+    },
+
+    "first-time": true
+}
