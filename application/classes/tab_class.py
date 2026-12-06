@@ -6,7 +6,7 @@ class Tab:
         self.date = date.today
         self.name = tab_name
 
-        self.tasks: list[Task] = []
+        self.tasks: list["Task"] = []
 
     def add_task(self, task_name: str):
         if self.find_task(task_name) != None:

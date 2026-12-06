@@ -8,11 +8,9 @@
                 "description": "This is just an example task.",
                 "complete-date": "No date",
                 "urgent": false,
-                "difficulty": 1,
+                "difficulty": 0,
                 "date_added": "-N/A-"         
             }
         }
-    },
-
-    "first-time": true
+    }
 }

@@ -1,1 +1,3 @@
-// This is not being worked on yet.
+async function update_navigation() {
+    navigation = fetch()
+}

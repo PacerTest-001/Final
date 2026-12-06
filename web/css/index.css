@@ -1,9 +1,0 @@
-.area{
-    background-color: rgb(32, 32, 32);
-    display: flex;
-}
-.bottom_area{
-    background-color: rgb(67, 0, 9);
-    display: flex;
-    justify-content: end;
-}
