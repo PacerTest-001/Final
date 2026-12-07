@@ -40,6 +40,11 @@ async function update() {
 
         list_tabs.appendChild(tab_element)
 
+        tab_element.addEventListener("contextmenu", function() {
+            delete data.tabs[tab]
+            eel.send_data(data)
+            update()
+        })
         tab_element.addEventListener("click", function() {
             eel.send_data(data)
             eel.set_tab(tab)

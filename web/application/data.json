@@ -1,27 +1,13 @@
 {
     "tabs": {
-        "example_1": {
-            "I FINALLY FINISHED!": {
-                "description": "You can type here you know!",
-                "urgent": false,
-                "date_added": "2026-12-07"
-            }
-        },
-        "example_2": {
-            "LOOK AT ME!": {
-                "description": "-EMPTY-",
-                "urgent": false,
-                "date_added": "2026-12-07"
-            }
-        },
-        "COOL": {
-            "Only cool doods here!": {
-                "description": "YO check this out I am typing!",
+        "P-TASK!": {
+            "Look at this cool example I totally didn't just make!": {
+                "description": "YOOOO BALLER!!!!!!!",
                 "urgent": false,
                 "date_added": "2026-12-07"
             },
-            "New COOL code!": {
-                "description": "-EMPTY-",
+            "New_Task": {
+                "description": "Something like that",
                 "urgent": false,
                 "date_added": "2026-12-07"
             }
