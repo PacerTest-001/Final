@@ -21,8 +21,33 @@ footer{
     align-content: center;
 }
 
-.tab_title{
+.task_name{
+    margin: 5px 0px;
+}
+.task_area{
+    margin: 3px;
+    border: 2px solid black;
+}
+
+textarea{
     background-color: #c34a4a;
+    color: white;
+
+    size: 5%;
+
+    width: 90%;
+    height: 30%;
+
+    resize: none;
+}
+
+#content{
+    background-color: rgb(255, 172, 172);
+}
+
+#tab_title{
+    background-color: #c34a4a;
+    padding: 1px;
 }
 
 button{
