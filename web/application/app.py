@@ -18,7 +18,9 @@ class App:
             amount += 1
 
         if amount > 0:
-            self.inspect_tab(self.tabs[0].name)
+            for i in self.tabs:
+                self.inspect_tab(i.name)
+                break
 
     def inspect_tab(self, tab_name: str):
         if not self.has_tab(tab_name):
@@ -31,12 +33,36 @@ class App:
 
         self.current_tab = get_tab
 
-    def add_tab(self, tab_name: str):
-        if self.has_tab(tab_name):
-            raise NotImplementedError
+    def add_task(self, task_name: str):
+        new_task = task_class.Task(task_name)
+        new_task.description = "-EMPTY-"
 
+        for tab in self.tabs:
+            if self.current_tab.name == tab.name:
+                tab.add_task(new_task)
+
+        self.save()
+
+    def remove_task(self, task_name: str):
+        found_task = None
+        for task in self.current_tab.tasks:
+            if task.name == task_name:
+                found_task = task
+                break
+
+        self.current_tab.remove_task(found_task)
+        self.save()
+
+    def add_tab(self, tab_name: str):
         new_tab = tab_class.Tab(tab_name)
         self.tabs.append(new_tab)
+
+        self.save()
+
+    def get_tab(self, tab_name: str):
+        for tab in self.tabs:
+            if tab.name == tab_name:
+                return tab
 
     def has_tab(self, tab_name: str):
         for data in self.tabs:
@@ -44,6 +70,28 @@ class App:
                 return True
 
         return False
+
+    def submit_data(self, data: dict):
+        self.custom_load(data)
+        self.save()
+
+
+    def custom_load(self, data: dict):
+        self.tabs = []
+        self.current_data = data
+        for tab_name, tab_data in data["tabs"].items():
+            new_tab = tab_class.Tab(tab_name)
+            new_tab.name = tab_name
+            
+            for task_name, task_data in tab_data.items():
+                new_task = task_class.Task(task_name)
+                new_task.description = task_data["description"]
+                new_task.date_added = task_data["date_added"]
+                new_task.urgent = task_data["urgent"]
+            
+                new_tab.add_task(new_task)
+            
+            self.tabs.append(new_tab)
 
     def load(self):
         self.tabs = []

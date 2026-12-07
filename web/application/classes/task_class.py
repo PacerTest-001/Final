@@ -5,4 +5,4 @@ class Task:
         self.name = task_name
         self.description = "-None-"
         self.urgent = False
-        self.date_added = date.today()
+        self.date_added = str(date.today())

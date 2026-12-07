@@ -21,6 +21,18 @@ footer{
     align-content: center;
 }
 
+/* .date_info{
+    margin: 5px, 1px;
+} */
+.remove_button{
+    display: flex;
+    position: relative !important;
+    
+    top: 0%;
+    right: 0%;
+
+    /* align-content: center; */
+}
 .task_name{
     margin: 5px 0px;
 }

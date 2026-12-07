@@ -6,9 +6,12 @@ class Tab:
         self.name = tab_name
 
     def add_task(self, task: Task):
-        if self.has_task(task):
-            raise NotImplementedError
+        # if self.has_task(task):
+        #     return
         self.tasks.append(task)
+
+    def remove_task(self, task: Task):
+        self.tasks.remove(task)
 
     def has_task(self, task: Task):
         task_found = False

@@ -6,8 +6,19 @@ const add_task_button = document.getElementById("add_task")
 add_tab_button.addEventListener("click", function() {
     tab_name = prompt("What would you like the tab to be named?")
     if (tab_name == "" || tab_name == null) {
-        eel.add_tab(tab_name)
+        return
     }
+    eel.add_tab(tab_name)
+    update()
+})
+
+add_task_button.addEventListener("click", function(){
+    task_name = prompt("What would you like the task name to be?")
+    if (task_name == "" || task_name == null) {
+        return
+    }
+    eel.add_task(task_name)
+    update()
 })
 
 async function update() {
@@ -30,9 +41,14 @@ async function update() {
         list_tabs.appendChild(tab_element)
 
         tab_element.addEventListener("click", function() {
+            eel.send_data(data)
             eel.set_tab(tab)
             update()
         })
+
+        if ((await eel.is_focus()()) != tab){
+            continue
+        }
 
         for (let task in data.tabs[tab]) {
             // ADD HTML CODE
@@ -46,14 +62,29 @@ async function update() {
             let task_description = document.createElement("textarea")
             task_description.value = data.tabs[tab][task].description
 
+            task_description.addEventListener("change", function(){
+                data.tabs[tab][task]["description"] = task_description.value
+                eel.send_data(data)
+                update()
+            })
+
             let task_date = document.createElement("h5")
             task_date.textContent = "Date Added: "+ data.tabs[tab][task].date_added
+            task_date.classList.add("date_info")
 
-            // I am not high enough brain function to worry about urgent right now.
+            let delete_button = document.createElement("button")
+            delete_button.textContent = "X"
+            delete_button.classList.add("remove_button")
+
+            delete_button.addEventListener("click", function(){
+                eel.delete_task(task)
+                update()
+            })
 
             task_container.appendChild(task_name)
             task_container.appendChild(task_description)
             task_container.appendChild(task_date)
+            task_container.appendChild(delete_button)
 
             list_tasks.appendChild(task_container)
         }

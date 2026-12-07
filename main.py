@@ -18,7 +18,27 @@ def set_tab(tab_name: str):
 
 @eel.expose
 def add_task(task_name: str):
-    pass
+    application.add_task(task_name)
+
+@eel.expose
+def delete_task(task_name: str):
+    print("HERE!")
+    application.remove_task(task_name)
+
+@eel.expose
+def send_data(data: dict):
+    # print(type(data))
+    print("DATA\n\n")
+    print(data)
+    application.submit_data(data)
+
+@eel.expose
+def is_focus():
+    # print(tab)
+    # print(application.current_tab.name + "<-")
+    # print(application.current_tab.name.__eq__(tab))
+    return application.current_tab.name
+
 # application.save()
 
 eel.init('web')
