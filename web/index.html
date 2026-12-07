@@ -1,21 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="P-Task" content="witdh=decive-witdh, initial-scale=1.0">
-        <script type="text/javascript" src="/eel.js"></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" href="css/index.css">
-        <link rel="icon" href="assets/Icon.png">
+        <icon rel="icon" href="assets/PT_Logo.png" type="image/x-icon"></icon>
+        
+        <script type="text/javascript" src="/eel.js"></script>
+        <script type="text/javascript" src="script.js" defer></script>
+        <link rel="stylesheet" href="index.css">
 
         <title>P-Task</title>
     </head>
     <body>
-        <nav id="navigation">
-            
+        <header>
+            P-Task
+        </header>
+        <nav>
+            <ul id="tab-list">
+                <!-- Tabs will be dynamically added here -->
+            </ul>
+            <button id="add-tab">+</button>
         </nav>
-        <div id="main_area">
+        <main>
+            <h4 id="tab_name">-Tab Name-</h4>
+            <div id="content">
+                <div id="tasks">
 
-        </div>
+                </div>
+                <button id="add_task">Add Task</button>
+                <!-- Content for the selected tab will be displayed here -->
+            </div>
+        </main>
+        <footer>
+            &copy; 300 BC P-Task. All rights reserved. 😈
+        </footer>
     </body>
 </html>

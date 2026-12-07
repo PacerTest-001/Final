@@ -1,0 +1,11 @@
+{
+    "tabs": {
+        "example_1": {
+            "task_1": {
+                "description": "This is an example task!",
+                "urgent": false,
+                "date_added": "-N/A-"
+            }
+        }
+    }
+}

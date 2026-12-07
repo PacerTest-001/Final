@@ -1,0 +1,45 @@
+body{
+    background-color: rgb(250, 211, 172);
+    position: relative;
+
+}
+
+footer{
+    background-color: #c34a4a;
+    color: white;
+    text-align: center;
+
+    height: 25px;
+    width: 100%;
+
+    display: flex;
+
+    position: fixed;
+    bottom: 0%;
+    left: 0%;
+
+    align-content: center;
+}
+
+.tab_title{
+    background-color: #c34a4a;
+}
+
+button{
+    background-color: black;
+    color: white;
+    transition: .3s ease all;
+    transform: scale(1.00);
+}
+button:hover{
+    background-color: white;
+    color: black;
+    transition: .3s ease all;
+    transform: scale(1.05);
+}
+button:active{
+    transition: .1s ease all;
+    background-color: rgb(39, 255, 107);
+    color: rgb(255, 255, 255);
+    transform: scale(0.95);
+}

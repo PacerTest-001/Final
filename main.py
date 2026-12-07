@@ -1,12 +1,22 @@
 import eel
-from application.app import App
+from web.application import app
 
-application = App()
+application = app.App()
 application.run()
 
-eel.init("web")
+@eel.expose
+def add_tab(tab_name: str):
+    pass
+
+@eel.expose
+def get_tabs():
+    return application.get_data()
+
+application.save()
+
+eel.init('web')
 eel.start(
-    "index.html",
-    size=(800, 800),
-    mode="edge",
+    'index.html',
+    size=(800, 600),
+    mode='edge'
 )
