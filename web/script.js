@@ -82,7 +82,9 @@ async function update() {
             delete_button.classList.add("remove_button")
 
             delete_button.addEventListener("click", function(){
-                eel.delete_task(task)
+                delete data.tabs[tab][task]
+                // eel.delete_task(task)
+                eel.send_data(data)
                 update()
             })
 
